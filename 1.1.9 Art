@@ -1,0 +1,103 @@
+import turtle
+
+# Setup the screen and the turtle
+window = turtle.Screen()
+window.bgcolor("forestgreen")
+
+# Create the turtle for the field
+pencil = turtle.Turtle()
+pencil.speed(5) # Slow it down to see the beginner-style drawing
+
+# 1. DRAW THE DIRT (The Diamond)
+pencil.penup()
+pencil.goto(0, -150)
+pencil.color("peru")
+pencil.begin_fill()
+pencil.setheading(45)
+
+# LOOP: Draw a square for the infield
+for i in range(4):
+    pencil.forward(200)
+    pencil.left(90)
+pencil.end_fill()
+
+# 2. DRAW THE WHITE FOUL LINES
+pencil.color("white")
+pencil.pensize(3)
+pencil.penup()
+pencil.goto(0, -150)
+pencil.pendown()
+pencil.setheading(45) # Right side
+pencil.forward(350)
+
+pencil.penup()
+pencil.goto(0, -150)
+pencil.pendown()
+pencil.setheading(135) # Left side
+pencil.forward(350)
+
+# 3. DRAW THE OUTFIELD WALL (Yellow Arc)
+pencil.penup()
+pencil.goto(247, 97) # Starting point
+pencil.setheading(135)
+pencil.pendown()
+pencil.pensize(5)
+pencil.color("yellow")
+
+# LOOP: Small movements to make a curve
+for i in range(90):
+    pencil.forward(6)
+    pencil.left(1)
+
+# 4. DRAW THE BASES
+pencil.penup()
+pencil.color("white")
+
+# Manual base placement 
+# 1st Base
+pencil.goto(141, -9)
+pencil.begin_fill()
+for i in range(4):
+    pencil.forward(15)
+    pencil.left(90)
+pencil.end_fill()
+
+# 2nd Base
+pencil.penup()
+pencil.goto(0, 132)
+pencil.begin_fill()
+for i in range(4):
+    pencil.forward(15)
+    pencil.left(90)
+pencil.end_fill()
+
+# 3rd Base
+pencil.penup()
+pencil.goto(-141, -9)
+pencil.begin_fill()
+for i in range(4):
+    pencil.forward(15)
+    pencil.left(90)
+pencil.end_fill()
+
+# 5. baseball in sky 
+ball = turtle.Turtle()
+ball.shape("circle")
+ball.color("white")
+ball.penup()
+ball.goto(0, -150) # Start at home plate
+
+# LOOP: Move the ball slowly
+for movement in range(100):
+    ball.setheading(90)
+    ball.forward(4)
+    
+    # SIZE VARIATION: Use an IF statement to grow then shrink
+    if movement < 50:
+        ball.shapesize(1) # Normal size
+    else:
+        ball.shapesize(0.5) # Gets smaller as it falls
+
+# Keep the window open
+pencil.hideturtle()
+window.exitonclick()
